@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أستديو أيرموكس — Airmox Studio | منصة ذاتية الاستضافة لإدارة نماذج اللغة وتدريبها</title>
+<meta name="description" content="أستديو أيرموكس: منصة ويب ذاتية الاستضافة لإدارة نماذج اللغة وتجارب تدريبها. FastAPI وPyTorch وSQLite وواجهة عربية RTL. أنشئ نموذجك، ارفع بياناتك، ابدأ التدريب، واربط النموذج بمفتاح API.">
+<meta name="theme-color" content="#0b0c10">
+<meta property="og:title" content="أستديو أيرموكس — Airmox Studio">
+<meta property="og:description" content="منصة ويب ذاتية الاستضافة لإدارة نماذج اللغة وتدريبها: FastAPI + PyTorch + SQLite + واجهة عربية RTL.">
+<meta property="og:image" content="assets/studio.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b7bf7'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='bold' fill='%230b0c10' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0c10;
+  --bg-soft:#101218;
+  --panel:#14161d;
+  --panel-2:#181b23;
+  --line:#242733;
+  --line-soft:#1c1f28;
+  --text:#e9eaf0;
+  --muted:#9aa1b1;
+  --dim:#6f7688;
+  --accent:#8b7bf7;
+  --accent-soft:rgba(139,123,247,.12);
+  --accent-line:rgba(139,123,247,.34);
+  --radius:18px;
+  --max:1140px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
+/* keep wide content from stretching the layout on narrow screens */
+.cards>*,.steps>*,.shot-grid>*,.two-up>*,.code-grid>*,.stats>*,.limit-list>*{min-width:0}
+.code,.code pre{min-width:0;max-width:100%}
+.card p,.limit-list li,.hero p.lead{overflow-wrap:break-word}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,12,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.nav-in{display:flex;align-items:center;gap:26px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#0b0c10;display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.brand small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--dim);font-weight:500;line-height:1.2}
+.brand b{font-size:15.5px;line-height:1.1}
+.nav-links{display:flex;gap:22px;margin-inline-start:auto;font-size:14.5px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:9px 15px;font-size:14px;color:var(--text);background:var(--panel);transition:border-color .18s ease,background .18s ease}
+.nav-cta:hover{border-color:var(--accent-line);background:var(--panel-2)}
+
+/* hero */
+.hero{padding:74px 0 40px;position:relative}
+.hero:before{content:"";position:absolute;inset-inline:0;top:0;height:420px;background:radial-gradient(680px 300px at 78% 0%,rgba(139,123,247,.13),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;font-weight:500}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{font-size:clamp(30px,5.4vw,54px);line-height:1.28;margin:18px 0 0;font-weight:600;letter-spacing:-.01em}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{font-size:clamp(16px,2.1vw,19px);color:var(--muted);max-width:640px;margin:18px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.badge{font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:var(--bg-soft);border-radius:999px;padding:5px 13px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:13px 22px;font-size:15px;font-weight:500;border:1px solid transparent;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#0b0c10;font-weight:600}
+.btn-primary:hover{background:#9c8ef9}
+.btn-ghost{border-color:var(--line);color:var(--text);background:var(--panel)}
+.btn-ghost:hover{border-color:var(--accent-line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;margin-top:44px}
+.stat{background:var(--bg-soft);padding:16px 18px}
+.stat b{display:block;font-size:15px;font-weight:600}
+.stat small{display:block;color:var(--dim);font-size:12px;letter-spacing:.06em;margin-top:2px}
+
+/* sections */
+section{padding:64px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{font-size:clamp(23px,3.4vw,32px);margin:10px 0 0;font-weight:600;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin:8px 0 0;max-width:560px;font-size:15.5px}
+.tag{font-size:11px;letter-spacing:.18em;color:var(--dim);white-space:nowrap}
+
+/* screenshots */
+.shot-main{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);box-shadow:0 26px 60px -34px rgba(0,0,0,.9)}
+.shot-main img{width:100%}
+.shot-cap{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--dim);background:var(--bg-soft);flex-wrap:wrap}
+.shot-grid{display:grid;grid-template-columns:1.55fr .45fr;gap:20px;margin-top:20px;align-items:start}
+.shot-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.shot-card .shot-cap{font-size:12px}
+.shot-phone{max-width:100%}
+.shot-phone img{border-radius:0}
+.two-up{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* features */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:22px 20px;transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:var(--line);transform:translateY(-2px)}
+.card .ico{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);border:1px solid var(--accent-line);display:grid;place-items:center;font-size:17px;margin-bottom:14px}
+.card h3{margin:0 0 7px;font-size:16.5px;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:16px;padding:22px 20px;position:relative}
+.step b{display:block;font-size:11px;letter-spacing:.18em;color:var(--dim);margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.step p{margin:0;color:var(--muted);font-size:14px}
+
+/* limits */
+.limits{background:var(--bg-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.limit-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;margin:0;padding:0;list-style:none}
+.limit-list li{display:flex;gap:12px;color:var(--muted);font-size:14.5px;line-height:1.75}
+.limit-list li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto;margin-top:11px}
+.limit-list b{color:var(--text);font-weight:600}
+
+/* code */
+.code{background:#0d0f14;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0}
+.code header{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line-soft);font-size:12px;color:var(--dim);letter-spacing:.1em}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.85;direction:ltr;text-align:left;color:#d5d8e2}
+.code pre .c{color:#5f6779}
+.code pre .k{color:#b9adff}
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.code-note{color:var(--dim);font-size:13px;margin-top:12px}
+
+/* footer */
+footer{border-top:1px solid var(--line-soft);padding:34px 0 44px;color:var(--dim);font-size:13.5px}
+.foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--text)}
+
+@media (max-width:900px){
+  .cards{grid-template-columns:1fr 1fr}
+  .shot-grid{grid-template-columns:1fr}
+  .two-up{grid-template-columns:1fr}
+  .code-grid{grid-template-columns:1fr}
+  .limit-list{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .hero{padding:46px 0 26px}
+  section{padding:48px 0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .code pre{white-space:pre-wrap;word-break:break-word;font-size:11.5px;line-height:1.8}
+  .wrap{padding:0 16px}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .actions .btn{flex:1 1 auto;justify-content:center}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">A</span>
+      <span><b>أستديو أيرموكس</b><small>AIRMOX STUDIO</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">المزايا</a>
+      <a href="#shots">لقطات</a>
+      <a href="#run">التشغيل</a>
+      <a href="#limits">الحدود</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/ahyq/airmox-studio" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="wrap hero">
+  <span class="eyebrow"><i></i> مشروع ذاتي الاستضافة · الإصدار 1.0.0</span>
+  <h1>نماذجك، بياناتك، أوزانك. <span>على جهازك أنت.</span></h1>
+  <p class="lead">
+    أستديو أيرموكس منصة ويب تشغّلها بنفسك لإدارة نماذج اللغة وتجارب تدريبها: أنشئ نموذج GPT من الصفر، ارفع بياناتك، شغّل تدريباً حقيقياً وتابعه لحظة بلحظة، ثم اربط النموذج بتطبيقك عبر مفتاح API خاص به.
+  </p>
+  <div class="badges">
+    <span class="badge">FastAPI</span>
+    <span class="badge">PyTorch</span>
+    <span class="badge">SQLite</span>
+    <span class="badge">واجهة عربية RTL</span>
+    <span class="badge">Docker</span>
+    <span class="badge">ترخيص MIT</span>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/ahyq/airmox-studio" target="_blank" rel="noopener">الكود على GitHub ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/ahyq/airmox-studio/blob/main/README_AR.md" target="_blank" rel="noopener">الدليل الكامل بالعربية</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>Python 3.11+</b><small>BACKEND</small></div>
+    <div class="stat"><b>PyTorch 2.4+</b><small>TRAINING</small></div>
+    <div class="stat"><b>SQLite</b><small>DATABASE</small></div>
+    <div class="stat"><b>MIT</b><small>LICENSE</small></div>
+  </div>
+</div>
+
+<section id="shots">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i></i> الواجهة الفعلية</span>
+        <h2>لقطات من النسخة 1.0.0 وهي تعمل</h2>
+        <p>ليست موك أب: التقطت من التطبيق نفسه بعد تشغيله محلياً، على شاشة مكتب ومقاس هاتف.</p>
+      </div>
+      <span class="tag">REAL UI · NOT A MOCKUP</span>
+    </div>
+
+    <figure class="shot-main" style="margin:0">
+      <img src="assets/studio.png" width="1600" height="1056" alt="شاشة النظرة العامة في أستديو أيرموكس: إحصاءات النماذج ومجموعات البيانات ومفاتيح API مع واجهة عربية RTL" loading="eager">
+      <figcaption class="shot-cap"><span>النظرة العامة — سطح المكتب</span><span class="mono">1440 × 950</span></figcaption>
+    </figure>
+
+    <div class="shot-grid">
+      <figure class="shot-card" style="margin:0">
+        <img src="assets/training.png" width="1600" height="1056" alt="استديو التدريب: إعداد التجربة ومراقبة الخسارة وbyte tokens" loading="lazy">
+        <figcaption class="shot-cap"><span>استديو التدريب — إعداد التجربة ومراقبة المهمة</span><span class="mono">DESKTOP</span></figcaption>
+      </figure>
+      <figure class="shot-card shot-phone" style="margin:0">
+        <img src="assets/studio-phone.png" width="585" height="1266" alt="نفس الواجهة على الهاتف" loading="lazy">
+        <figcaption class="shot-cap"><span>نفس الواجهة على الهاتف</span><span class="mono">390 px</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="two-up" style="margin-top:20px">
+      <figure class="shot-card" style="margin:0">
+        <img src="assets/login.png" width="1600" height="1056" alt="شاشة الدخول والتسجيل في أستديو أيرموكس" loading="lazy">
+        <figcaption class="shot-cap"><span>الدخول وإنشاء الحساب</span><span class="mono">AUTH</span></figcaption>
+      </figure>
+      <figure class="shot-card" style="margin:0">
+        <img src="assets/models.png" width="1600" height="1056" alt="سجل النماذج: نموذج GPT منشأ من الصفر بمعمارية قابلة للضبط" loading="lazy">
+        <figcaption class="shot-cap"><span>سجل النماذج — نموذج مُنشأ بمعمارية قابلة للضبط</span><span class="mono">MODELS</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="background:var(--bg-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i></i> ما يوجد فعلاً</span>
+        <h2>المزايا المنفَّذة في هذا الإصدار</h2>
+        <p>كل بند هنا موجود في الكود ومُختبر، لا خطة مستقبلية.</p>
+      </div>
+      <span class="tag">SHIPPED IN v1.0.0</span>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="ico">⬡</div><h3>حسابات وعزل كامل</h3><p>تسجيل ودخول وخروج، كلمات المرور بتجزئة PBKDF2-HMAC-SHA256، وكل نموذج وبيانات ومفتاح معزول حسب المستخدم.</p></article>
+      <article class="card"><div class="ico">◈</div><h3>إنشاء نموذج GPT من الصفر</h3><p>تحدد عرض النموذج d_model وعدد الطبقات ورؤوس الانتباه وطول السياق، والأوزان تبدأ من تهيئة عشوائية لا من نموذج جاهز.</p></article>
+      <article class="card"><div class="ico">◉</div><h3>تدريب حقيقي بـ PyTorch</h3><p>حلقة تدريب فعلية: توقع البايت التالي، Cross Entropy، backpropagation، محسّن AdamW، وتقصيص التدرّجات.</p></article>
+      <article class="card"><div class="ico">▤</div><h3>بياناتك بصيغك</h3><p>رفع TXT وMD وCSV وJSONL وLOG بترميز UTF-8، مع حد أقصى افتراضي 50 ميغابايت لكل ملف.</p></article>
+      <article class="card"><div class="ico">◷</div><h3>متابعة مباشرة</h3><p>عدد الخطوات والخسارة وbyte tokens تُقرأ من قاعدة البيانات أثناء التدريب، مع سجل للمهمة.</p></article>
+      <article class="card"><div class="ico">⏸</div><h3>إيقاف آمن واستكمال</h3><p>زر إيقاف يحفظ checkpoint يحتوي الأوزان وحالة المحسّن، ويمكن استكمال التدريب من آخر نقطة بنفس البنية.</p></article>
+      <article class="card"><div class="ico">⌘</div><h3>مفتاح API لكل نموذج</h3><p>المفتاح الكامل يظهر مرة واحدة فقط، والخادم يحفظ بصمة SHA-256 ويربطها بالمستخدم والنموذج.</p></article>
+      <article class="card"><div class="ico">⤴</div><h3>توليد نص عبر REST</h3><p>نقطة نهاية <span class="mono">POST /v1/chat/completions</span> بمفتاح Bearer، مع توثيق OpenAPI على <span class="mono">/api-docs</span>.</p></article>
+      <article class="card"><div class="ico">✳</div><h3>أمثلة ربط جاهزة</h3><p>بوت Telegram بـ aiogram، وخادم ويب بـ Python وخادم Node، وملف <span class="mono">key.py</span> للتحقق من المفتاح.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i></i> سير العمل</span>
+        <h2>من الصفر إلى نموذج متاح عبر API</h2>
+      </div>
+      <span class="tag">THREE STEPS</span>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01 / SETUP</b><h3>أنشئ حساباً ونموذجاً</h3><p>سجّل حساباً محلياً، ثم حدد اسم النموذج وحجمه المعماري. الإعدادات الافتراضية صغيرة عمداً لتعمل على جهاز شخصي.</p></div>
+      <div class="step"><b>02 / DATA</b><h3>ارفع بياناتك وابدأ التدريب</h3><p>اختر ملفاً نصياً وحدد هدفاً صغيراً للتجربة، ثم راقب الخسارة والخطوات حتى أول checkpoint.</p></div>
+      <div class="step"><b>03 / INTEGRATE</b><h3>أصدر مفتاحاً واربط تطبيقك</h3><p>أنشئ مفتاحاً للنموذج واختر نوع التكامل (Telegram أو موقع أو تطبيق أو Python) لتحصل على مثال جاهز.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="limits" class="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i></i> بصراحة</span>
+        <h2>حدود هذه النسخة</h2>
+        <p>المشروع نسخة تأسيسية قابلة للتشغيل والتعديل، وليس منصة تجارية موزعة. هذه حدوده الحقيقية:</p>
+      </div>
+      <span class="tag">HONEST LIMITS</span>
+    </div>
+    <ul class="limit-list">
+      <li><span><b>الـ tokenizer بايتي:</b> المحرك يستخدم UTF-8 byte-level، فالعدّاد في اللوحة byte tokens وليس BPE. الحرف العربي يستهلك عدة بايتات، فلا تقارن الرقم بعدّاد GPT-2 أو Llama.</span></li>
+      <li><span><b>البيانات في الذاكرة:</b> يُقرأ ملف البيانات كاملاً في RAM عند بدء التدريب، فلا تستخدم ملفاً أكبر من ذاكرة الخادم.</span></li>
+      <li><span><b>المهام داخل عملية الويب:</b> التدريب يعمل في thread داخل خادم الويب، وليس queue/worker منفصلة.</span></li>
+      <li><span><b>SQLite:</b> مناسبة لمستخدم واحد أو عدد قليل؛ تعدد المستخدمين الجدي يحتاج Postgres.</span></li>
+      <li><span><b>لا وعود تريليون token:</b> إدخال هدف 1T لا يخلق قدرة حوسبة؛ التدريب يستمر حتى تنفد الموارد أو توقفه.</span></li>
+      <li><span><b>قبل النشر العام:</b> HTTPS وreverse proxy، تغيير المفتاح السري، إيقاف التسجيل المفتوح، rate limiting، نسخ احتياطية، ومراجعة أمنية.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i></i> التشغيل</span>
+        <h2>شغّله على جهازك في دقيقة</h2>
+        <p>يحتاج Python 3.11 أو أحدث وPyTorch. اختر نسخة CPU أو CUDA المناسبة لجهازك من موقع PyTorch.</p>
+      </div>
+      <span class="tag">LOCAL / DOCKER</span>
+    </div>
+    <div class="code-grid">
+      <div>
+        <div class="code">
+          <header>TERMINAL — LINUX / macOS</header>
+<pre><span class="c"># 1) clone</span>
+git clone https://github.com/ahyq/airmox-studio.git
+cd airmox-studio
+
+<span class="c"># 2) env</span>
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python -c 'import secrets; print(secrets.token_urlsafe(48))'
+<span class="c"># ضع القيمة في AIRM0X_SECRET_KEY داخل .env</span>
+
+<span class="c"># 3) run</span>
+uvicorn app.main:app --host 127.0.0.1 --port 8000</pre>
+        </div>
+        <p class="code-note">أو عبر Docker: <span class="mono">docker compose up --build</span> ثم افتح <span class="mono">http://localhost:8000</span>.</p>
+      </div>
+      <div>
+        <div class="code">
+          <header>API — GENERATE TEXT</header>
+<pre><span class="c"># مفتاح يُصدر من لوحة الموقع مرة واحدة</span>
+export AIRMOX_API_KEY=<span class="k">'airmx_live_...'</span>
+
+curl http://127.0.0.1:8000/v1/chat/completions \
+  -H <span class="k">"Authorization: Bearer $AIRMOX_API_KEY"</span> \
+  -H <span class="k">"Content-Type: application/json"</span> \
+  -d <span class="k">'{"prompt":"user: مرحباً\nassistant:","max_tokens":80}'</span></pre>
+        </div>
+        <p class="code-note">توثيق OpenAPI كامل على <span class="mono">/api-docs</span> بعد تشغيل الخادم.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>أستديو أيرموكس — نسخة مجتمعية · ترخيص MIT · 2026</div>
+    <div class="foot-links">
+      <a href="https://github.com/ahyq/airmox-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/ahyq/airmox-studio/blob/main/README_AR.md" target="_blank" rel="noopener">الدليل</a>
+      <a href="https://github.com/ahyq/airmox-studio/tree/main/docs" target="_blank" rel="noopener">التوثيق</a>
+      <a href="https://github.com/ahyq/airmox-studio/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
