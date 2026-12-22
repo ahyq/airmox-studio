@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08070d"><meta name="description" content="أستديو أيرموكس لتدريب وإدارة نماذج اللغة">
+  <title>أستديو أيرموكس</title><link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="studio-body">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top"><a href="/" class="brand-lockup"><span class="brand-mark">A</span><span><b>أيرموكس</b><small>AIRMOX STUDIO</small></span></a><button class="sidebar-close" id="sidebarClose" aria-label="إغلاق">×</button></div>
+      <div class="workspace-switch"><span class="workspace-icon">◈</span><span><b>مساحة العمل</b><small>المساحة الشخصية</small></span><span class="switch-arrow">⌄</span></div>
+      <div class="nav-caption">مساحة العمل</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span><span>نظرة عامة</span><kbd>01</kbd></button>
+        <button class="nav-link" data-view="models"><span class="nav-icon">⬡</span><span>نماذجي</span><kbd>02</kbd></button>
+        <button class="nav-link" data-view="datasets"><span class="nav-icon">▤</span><span>مجموعات البيانات</span><kbd>03</kbd></button>
+        <button class="nav-link" data-view="training"><span class="nav-icon">◉</span><span>استديو التدريب</span><kbd>04</kbd></button>
+      </nav>
+      <div class="nav-caption nav-caption-spaced">التكامل والنشر</div>
+      <nav class="main-nav">
+        <button class="nav-link" data-view="keys"><span class="nav-icon">⌘</span><span>مفاتيح API</span><kbd>05</kbd></button>
+        <button class="nav-link" data-view="integrations"><span class="nav-icon">⤴</span><span>الربط والتكامل</span><kbd>06</kbd></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-view="docs"><span class="nav-icon">▧</span><span>مركز المساعدة</span></button>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
+        <div class="sidebar-profile"><div class="avatar" id="userAvatar">A</div><div class="profile-meta"><b id="sidebarEmail">حسابك</b><small>مساحة شخصية</small></div><button id="logoutBtn" class="logout-btn" title="تسجيل الخروج">⇥</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="topbar-right"><button class="mobile-menu" id="mobileMenu">☰</button><div class="breadcrumb"><span>أيرموكس</span><i>/</i><b id="pageCrumb">نظرة عامة</b></div></div><div class="topbar-left"><div class="server-status"><span class="pulse-dot"></span> الخادم يعمل</div><button class="icon-button" id="helpShortcut" title="المساعدة">?</button><div class="topbar-avatar" id="topAvatar">A</div></div></header>
+
+      <div class="content-area">
+        <!-- OVERVIEW -->
+        <section class="view-section active" id="view-overview">
+          <div class="welcome-row"><div><div class="eyebrow"><span class="pulse-dot"></span> WORKSPACE OVERVIEW</div><h1>مساحة عملك، <span id="welcomeName">جاهزة.</span></h1><p>كل ما تحتاجه لبناء نموذجك وإدارة رحلة التدريب في مكان واحد.</p></div><button class="btn btn-primary" data-go="models"><span>＋</span> إنشاء نموذج جديد</button></div>
+          <div class="notice-strip"><span class="notice-symbol">ⓘ</span><div><b>ملاحظة حول وحدات التدريب</b><span>الإصدار الحالي يستخدم UTF-8 byte tokens. ليست مكافئة مباشرةً لوحدات BPE؛ راجع دليل التدريب قبل تحديد هدف ضخم.</span></div><button class="notice-link" data-go="docs">اقرأ الدليل ←</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>النماذج</span><span class="stat-icon violet">⬡</span></div><strong id="statModels">0</strong><small>نماذجك المسجلة</small><div class="stat-line"><span style="width:65%"></span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>مجموعات البيانات</span><span class="stat-icon blue">▤</span></div><strong id="statDatasets">0</strong><small>ملفات جاهزة للتدريب</small><div class="stat-line blue-line"><span style="width:40%"></span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>مفاتيح فعالة</span><span class="stat-icon pink">⌘</span></div><strong id="statKeys">0</strong><small>مفاتيح الربط النشطة</small><div class="stat-line pink-line"><span style="width:52%"></span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>مهام قيد التشغيل</span><span class="stat-icon green">◉</span></div><strong id="statActive">0</strong><small>على هذا الخادم</small><div class="stat-line green-line"><span style="width:20%"></span></div></article>
+          </div>
+          <div class="section-heading"><div><h2>ابدأ من هنا</h2><p>ثلاث خطوات لفصل نموذجك الأول عن الصفر.</p></div><span class="muted-count">QUICK START / 03</span></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-go="models"><span class="quick-number">01</span><span class="quick-icon q-violet">⬡</span><b>أنشئ نموذجاً</b><small>حدد الاسم والحجم المعماري الأولي.</small><span class="quick-arrow">←</span></button>
+            <button class="quick-card" data-go="datasets"><span class="quick-number">02</span><span class="quick-icon q-blue">▤</span><b>أضف بياناتك</b><small>ارفع ملفاتك النصية لتكون مصدر التدريب.</small><span class="quick-arrow">←</span></button>
+            <button class="quick-card" data-go="training"><span class="quick-number">03</span><span class="quick-icon q-pink">◉</span><b>ابدأ التدريب</b><small>راقب الخسارة والخطوات وحفظ الأوزان.</small><span class="quick-arrow">←</span></button>
+          </div>
+          <div class="section-heading"><div><h2>أحدث النماذج</h2><p>آخر النماذج التي أنشأتها.</p></div><button class="text-action" data-go="models">عرض الكل ←</button></div>
+          <div class="panel-table"><div class="table-head"><span>اسم النموذج</span><span>الحالة</span><span>المعمارية</span><span>تاريخ الإنشاء</span><span></span></div><div id="recentModels" class="table-body"><div class="empty-inline">لا توجد نماذج حتى الآن. أنشئ نموذجك الأول للبدء.</div></div></div>
+        </section>
+
+        <!-- MODELS -->
+        <section class="view-section" id="view-models">
+          <div class="page-heading"><div><div class="eyebrow">MODEL REGISTRY</div><h1>نماذجي</h1><p>أنشئ نماذج لغوية بمعمارية قابلة للضبط، ثم درّبها على بياناتك.</p></div><button class="btn btn-primary" id="openModelModal">＋ إنشاء نموذج</button></div>
+          <div class="filter-row"><div class="search-field"><span>⌕</span><input id="modelSearch" placeholder="ابحث عن نموذج..." type="search"></div><span class="muted-count" id="modelCount">0 نموذج</span></div>
+          <div class="model-grid" id="modelGrid"><div class="empty-state"><span>⬡</span><b>لا توجد نماذج بعد</b><p>أنشئ أول نموذج خاص بك من الصفر.</p><button class="btn btn-secondary" id="emptyCreateModel">إنشاء نموذج</button></div></div>
+        </section>
+
+        <!-- DATASETS -->
+        <section class="view-section" id="view-datasets">
+          <div class="page-heading"><div><div class="eyebrow">DATA MANAGEMENT</div><h1>مجموعات البيانات</h1><p>مصدر المعرفة الذي سيتعلم منه نموذجك. استخدم بيانات تملك حق استخدامها.</p></div><button class="btn btn-primary" id="triggerUpload">＋ رفع مجموعة بيانات</button></div>
+          <div class="upload-zone" id="uploadZone"><input type="file" id="datasetFile" accept=".txt,.md,.csv,.jsonl,.log" hidden><div class="upload-icon">⇧</div><b>اسحب الملف هنا أو <u>اختر من جهازك</u></b><p>TXT · MD · CSV · JSONL · LOG — الحد الأقصى {{ max_upload_mb }} MB</p><small>يجب أن يكون النص بترميز UTF-8. يتم تخزين الملف على هذا الخادم.</small></div>
+          <div class="section-heading compact-heading"><div><h2>ملفاتك</h2><p>مجموعات البيانات المتاحة لحسابك.</p></div><span id="datasetCount" class="muted-count">0 ملف</span></div>
+          <div class="dataset-list" id="datasetList"><div class="empty-inline">لم ترفع أي ملفات بعد.</div></div>
+        </section>
+
+        <!-- TRAINING -->
+        <section class="view-section" id="view-training">
+          <div class="page-heading"><div><div class="eyebrow">TRAINING LAB / EXPERIMENTS</div><h1>استديو التدريب</h1><p>اضبط التجربة، ابدأ التدريب، وتابع تقدم الأوزان الفعلي.</p></div><div class="lab-status"><span class="pulse-dot"></span> TRAINING ENGINE</div></div>
+          <div class="training-layout">
+            <div class="panel training-config-panel"><div class="panel-title"><div><h2>إعداد التجربة</h2><p>اختر النموذج والبيانات والميزانية التدريبية.</p></div><span class="panel-step">01 / SETUP</span></div>
+              <form id="trainingForm" class="form-stack">
+                <label class="field-label" for="trainingModel">النموذج المستهدف</label><select id="trainingModel" required><option value="">اختر نموذجاً...</option></select>
+                <label class="field-label" for="trainingDataset">مجموعة البيانات</label><select id="trainingDataset" required><option value="">اختر البيانات...</option></select>
+                <div class="form-two"><div><label class="field-label" for="targetTokens">هدف التدريب (byte tokens)</label><input id="targetTokens" type="number" min="1000" max="1000000000000" value="50000" required></div><div><label class="field-label" for="batchSize">حجم الدفعة</label><select id="batchSize"><option>4</option><option selected>8</option><option>16</option><option>32</option></select></div></div>
+                <div class="form-two"><div><label class="field-label" for="learningRate">معدل التعلم</label><input id="learningRate" type="number" min="0.000001" max="0.01" step="0.00001" value="0.0003"></div><div><label class="field-label" for="checkpointEvery">حفظ كل (خطوة)</label><input id="checkpointEvery" type="number" min="10" max="10000" value="100"></div></div>
+                <div class="estimate-card"><span class="estimate-icon">◷</span><div><b>هدف التدريب ليس وقتاً مضموناً</b><small>الوقت يعتمد على حجم النموذج والمعالج والذاكرة وسرعة البيانات. هدف 1T byte tokens يتطلب موارد ضخمة جداً.</small></div></div>
+                <label class="confirm-line"><input id="trainingConfirm" type="checkbox" required><span>أفهم أن التدريب يستهلك موارد الجهاز وأن التريليون ليس مناسباً لمعظم الأجهزة الشخصية.</span></label>
+                <button class="btn btn-primary btn-wide" type="submit" id="startTrainingBtn"><span>▶</span> بدء التدريب الفعلي</button>
+              </form>
+            </div>
+            <div class="panel training-monitor-panel"><div class="panel-title"><div><h2>مراقبة التدريب</h2><p>المؤشرات المباشرة لآخر مهمة تدريب.</p></div><span class="monitor-live"><i></i> LIVE</span></div>
+              <div class="monitor-empty" id="monitorEmpty"><div class="monitor-orbit"><span>◉</span></div><b>لا توجد مهمة تدريب نشطة</b><p>ابدأ تجربة من اللوحة المجاورة لمشاهدة تقدم النموذج هنا.</p></div>
+              <div class="monitor-content hidden" id="monitorContent"><div class="job-title-row"><div><small>التجربة الحالية</small><b id="jobModelName">—</b></div><span class="status-pill running" id="jobStatus">قيد التشغيل</span></div><div class="progress-header"><span>التقدم نحو الهدف</span><b id="jobPercent">0%</b></div><div class="progress-track"><span id="jobProgress"></span></div><div class="metrics-grid"><div><small>Byte tokens</small><b id="jobTokens">0</b></div><div><small>الخطوات</small><b id="jobSteps">0</b></div><div><small>Training loss</small><b id="jobLoss">—</b></div><div><small>الهدف</small><b id="jobTarget">0</b></div></div><div class="job-log"><div class="log-head"><span>سجل المهمة</span><span>UPDATING</span></div><div id="jobLogText">تم إنشاء المهمة، في انتظار أول تحديث...</div></div><button class="btn btn-danger btn-wide" id="stopTrainingBtn">إيقاف آمن وحفظ checkpoint</button></div>
+              <div class="checkpoint-note"><span>◈</span><span>يتم حفظ الأوزان في checkpoints/ ويمكن استخدام آخر checkpoint للاستكمال بعد إيقاف التدريب.</span></div>
+            </div>
+          </div>
+          <div class="section-heading compact-heading"><div><h2>سجل التجارب</h2><p>آخر مهام التدريب على مساحة العمل.</p></div></div><div class="panel-table"><div class="table-head job-table-head"><span>المهمة</span><span>الحالة</span><span>Byte tokens</span><span>Loss</span><span>التاريخ</span></div><div class="table-body" id="jobsHistory"><div class="empty-inline">لا توجد تجارب سابقة.</div></div></div>
+        </section>
+
+        <!-- API KEYS -->
+        <section class="view-section" id="view-keys">
+          <div class="page-heading"><div><div class="eyebrow">SECURE ACCESS</div><h1>مفاتيح API</h1><p>مفتاح فريد لكل تكامل، مرتبط بنموذج محدد وقابل للإلغاء فوراً.</p></div><button class="btn btn-primary" id="openKeyModal">＋ إنشاء مفتاح</button></div>
+          <div class="security-banner"><span class="security-shield">◇</span><div><b>مفاتيحك لا تُخزن كنص صريح</b><p>الخادم يحفظ بصمة SHA-256 فقط. المفتاح الكامل يظهر مرة واحدة عند الإنشاء؛ احتفظ به في متغير بيئة سري.</p></div></div>
+          <div class="section-heading compact-heading"><div><h2>المفاتيح الصادرة</h2><p>راجع حالة كل مفتاح وتاريخ آخر استخدام.</p></div><span class="muted-count" id="keyCount">0 مفتاح</span></div>
+          <div class="key-list" id="keyList"><div class="empty-inline">لا توجد مفاتيح حتى الآن.</div></div>
+        </section>
+
+        <!-- INTEGRATIONS -->
+        <section class="view-section" id="view-integrations">
+          <div class="page-heading"><div><div class="eyebrow">CONNECT YOUR MODEL</div><h1>الربط والتكامل</h1><p>استخدم نموذجك من موقع أو تطبيق أو بوت تيليجرام عبر واجهة API واحدة.</p></div></div>
+          <div class="integration-grid">
+            <article class="integration-card"><div class="integration-art telegram-art">➤</div><div class="integration-card-head"><div><h3>بوت Telegram</h3><small>TELEGRAM BOT API</small></div><span class="integration-tag">Python / aiogram</span></div><p>اربط بوتك الحالي بمفتاح النموذج. تحتاج Bot Token من BotFather ومفتاح Airmox منفصل.</p><button class="btn btn-secondary btn-wide" data-open-doc="telegram">عرض طريقة الربط <span>←</span></button></article>
+            <article class="integration-card"><div class="integration-art web-art">⌘</div><div class="integration-card-head"><div><h3>موقع ويب</h3><small>REST API / JAVASCRIPT</small></div><span class="integration-tag">HTTP</span></div><p>استدعِ نموذجك من الخادم الخلفي لموقعك. لا تضع المفتاح السري داخل كود الواجهة الأمامية.</p><button class="btn btn-secondary btn-wide" data-open-doc="website">عرض مثال الموقع <span>←</span></button></article>
+            <article class="integration-card"><div class="integration-art app-art">▣</div><div class="integration-card-head"><div><h3>تطبيق Android / iOS</h3><small>MOBILE CLIENT</small></div><span class="integration-tag">REST API</span></div><p>مرّر الطلب من التطبيق إلى خادمك الوسيط، أو استخدم تخزيناً آمناً للمفتاح في بيئة خاصة.</p><button class="btn btn-secondary btn-wide" data-open-doc="mobile">عرض طريقة الربط <span>←</span></button></article>
+          </div>
+          <div class="endpoint-panel"><div><span class="endpoint-label">BASE API ENDPOINT</span><code id="baseEndpoint">/v1</code></div><button class="copy-btn" data-copy="/v1">نسخ المسار ⧉</button></div>
+          <div class="callout-note"><b>مهم:</b> إنشاء مفتاح Airmox لا ينشئ بوت Telegram تلقائياً ولا يستبدل Telegram Bot Token. المفتاح يثبت صلاحيتك لاستخدام نموذجك على خادم Airmox.</div>
+        </section>
+
+        <!-- DOCS -->
+        <section class="view-section" id="view-docs">
+          <div class="page-heading"><div><div class="eyebrow">DOCUMENTATION / GUIDES</div><h1>مركز المساعدة</h1><p>خطوات واضحة من أول نموذج حتى أول استدعاء API.</p></div></div>
+          <div class="docs-layout"><aside class="docs-nav"><button class="docs-nav-item active" data-doc="start">البداية السريعة</button><button class="docs-nav-item" data-doc="training">كيف يعمل التدريب؟</button><button class="docs-nav-item" data-doc="keys">إنشاء مفتاح API</button><button class="docs-nav-item" data-doc="telegram">ربط Telegram</button><button class="docs-nav-item" data-doc="website">ربط موقع ويب</button><button class="docs-nav-item" data-doc="mobile">ربط تطبيق</button><button class="docs-nav-item" data-doc="limits">الحدود والموارد</button></aside><article class="docs-content" id="docsContent"></article></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view-section" id="view-settings">
+          <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>الإعدادات</h1><p>معلومات مساحة العمل وإعدادات التشغيل.</p></div></div>
+          <div class="settings-card"><div class="settings-icon">◉</div><div><b>الحساب</b><p id="settingsEmail">—</p><small>حساب مسجل في قاعدة بيانات أيرموكس المحلية.</small></div></div>
+          <div class="settings-card"><div class="settings-icon">⌘</div><div><b>عنوان API</b><p><code>/v1/chat/completions</code></p><small>واجهة متوافقة بشكل مبسط مع بنية Chat Completions.</small></div></div>
+          <div class="settings-card"><div class="settings-icon">▤</div><div><b>حجم رفع البيانات</b><p>{{ max_upload_mb }} MB لكل ملف</p><small>يمكن تغييره من ملف البيئة .env.</small></div></div>
+          <div class="danger-zone"><div><b>تسجيل الخروج</b><p>إنهاء الجلسة الحالية على هذا المتصفح.</p></div><button class="btn btn-danger" id="settingsLogout">تسجيل الخروج</button></div>
+        </section>
+      </div>
+      <footer class="main-footer"><span>© 2026 Airmox Studio</span><span>BUILT FOR OPEN MODEL EXPERIMENTS</span><span>v1.0.0</span></footer>
+    </main>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Modal: create model -->
+  <div class="modal-backdrop" id="modelModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">NEW MODEL</div><h2>إنشاء نموذج جديد</h2><p>ستبدأ الأوزان عشوائياً عند أول مهمة تدريب.</p></div><button class="modal-close" data-close-modal="modelModal">×</button></div><form id="modelForm" class="form-stack"><label class="field-label">اسم النموذج</label><input id="modelName" placeholder="مثال: Airmox-Alpha" required minlength="2" maxlength="80"><label class="field-label">وصف مختصر</label><input id="modelDescription" placeholder="الغرض من النموذج..." maxlength="500"><div class="form-two"><div><label class="field-label">حجم التمثيل (d_model)</label><select id="modelWidth"><option value="64">64 — صغير جداً</option><option value="128" selected>128 — صغير</option><option value="256">256 — متوسط</option><option value="512">512 — كبير نسبياً</option></select></div><div><label class="field-label">عدد الطبقات</label><select id="modelLayers"><option value="2">2</option><option value="4" selected>4</option><option value="6">6</option><option value="8">8</option><option value="12">12</option><option value="16">16</option></select></div></div><div class="form-two"><div><label class="field-label">رؤوس الانتباه</label><select id="modelHeads"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option><option value="16">16</option></select></div><div><label class="field-label">طول السياق</label><select id="modelBlock"><option value="64">64</option><option value="128">128</option><option value="256" selected>256</option><option value="512">512</option><option value="1024">1024</option></select></div></div><div class="estimate-card"><span class="estimate-icon">ⓘ</span><div><b>ابدأ صغيراً ثم زد الحجم</b><small>المعمارية الحالية GPT تعليمي byte-level. زيادة الحجم ترفع استهلاك RAM/VRAM.</small></div></div><div class="modal-actions"><button type="button" class="btn btn-ghost" data-close-modal="modelModal">إلغاء</button><button type="submit" class="btn btn-primary">إنشاء النموذج</button></div></form></div></div>
+
+  <!-- Modal: API key -->
+  <div class="modal-backdrop" id="keyModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">ISSUE API KEY</div><h2>إنشاء مفتاح جديد</h2><p>اختر النموذج والغرض من استخدام المفتاح.</p></div><button class="modal-close" data-close-modal="keyModal">×</button></div><form id="keyForm" class="form-stack"><label class="field-label">اسم المفتاح</label><input id="keyName" placeholder="مثال: Telegram Production" required minlength="2" maxlength="80"><label class="field-label">نوع التكامل</label><select id="keyType"><option value="telegram">بوت Telegram</option><option value="website">موقع ويب</option><option value="mobile">تطبيق هاتف</option><option value="python">مشروع Python</option><option value="general">استخدام عام</option></select><label class="field-label">النموذج المرتبط</label><select id="keyModel" required><option value="">اختر نموذجاً...</option></select><div class="callout-note">سيظهر المفتاح الكامل مرة واحدة فقط. احفظه في مكان آمن.</div><div class="modal-actions"><button type="button" class="btn btn-ghost" data-close-modal="keyModal">إلغاء</button><button type="submit" class="btn btn-primary">إصدار المفتاح</button></div></form></div></div>
+
+  <!-- Modal: reveal key -->
+  <div class="modal-backdrop" id="revealKeyModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">SECRET CREATED</div><h2>تم إصدار المفتاح</h2><p>انسخه الآن؛ لن تتمكن من عرض قيمته مرة أخرى.</p></div><button class="modal-close" data-close-modal="revealKeyModal">×</button></div><div class="secret-key-box"><code id="newApiKey"></code><button class="copy-btn" id="copyNewKey">نسخ</button></div><div class="callout-note">لا ترسل المفتاح في محادثة عامة ولا تحفظه في مستودع Git. استخدم متغير البيئة <code>AIRMOX_API_KEY</code>.</div><div class="key-code-header"><b>كود الربط المقترح</b><button class="copy-btn" id="copyKeyCode">نسخ الكود ⧉</button></div><pre class="key-code-preview" id="keyUsageCode"></pre><div class="modal-actions"><button class="btn btn-primary" data-close-modal="revealKeyModal">حفظت المفتاح</button></div></div></div>
+
+  <script src="/static/js/docs.js"></script><script src="/static/js/app.js"></script>
+</body></html>

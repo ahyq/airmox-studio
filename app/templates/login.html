@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08070d"><title>دخول | أستديو أيرموكس</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="auth-body">
+  <div class="auth-glow auth-glow-a"></div><div class="auth-glow auth-glow-b"></div>
+  <main class="auth-shell">
+    <section class="auth-brand-panel">
+      <a class="brand-lockup" href="/login"><span class="brand-mark">A</span><span><b>أيرموكس</b><small>AIRMOX STUDIO</small></span></a>
+      <div class="auth-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> WORKSPACE FOR YOUR MODELS</div>
+        <h1>أفكارك.<br><span>أوزانك.</span><br>نموذجك.</h1>
+        <p>مساحة عمل واحدة لبناء نماذج اللغة من الصفر، إدارة بياناتك، ومتابعة التدريب وربط النموذج بتطبيقاتك.</p>
+        <div class="auth-mini-stats"><div><b>01</b><small>أنشئ نموذجك</small></div><div><b>02</b><small>أضف بياناتك</small></div><div><b>03</b><small>ابدأ التدريب</small></div></div>
+      </div>
+      <div class="auth-foot"><span>PRIVATE BY DESIGN</span><span>● SELF-HOSTED</span><span>V 1.0.0</span></div>
+    </section>
+    <section class="auth-form-panel">
+      <div class="mobile-brand brand-lockup"><span class="brand-mark">A</span><span><b>أيرموكس</b><small>AIRMOX STUDIO</small></span></div>
+      <div class="auth-form-wrap">
+        <div class="auth-heading"><div class="eyebrow">YOUR AI WORKSPACE</div><h2 id="authTitle">مرحباً بعودتك</h2><p id="authSubtitle">سجّل الدخول للمتابعة إلى استديو التدريب.</p></div>
+        <div class="auth-tabs"><button class="auth-tab active" data-mode="login">تسجيل الدخول</button><button class="auth-tab" data-mode="register" {% if not allow_registration %}disabled{% endif %}>إنشاء حساب</button></div>
+        <form id="authForm" class="form-stack">
+          <label class="field-label" for="email">البريد الإلكتروني</label>
+          <div class="input-wrap"><span class="input-icon">✉</span><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="254"></div>
+          <label class="field-label" for="password">كلمة المرور</label>
+          <div class="input-wrap"><span class="input-icon">⌑</span><input id="password" type="password" autocomplete="current-password" placeholder="10 أحرف على الأقل" required minlength="10"><button class="show-password" type="button" id="togglePassword">إظهار</button></div>
+          <div id="authError" class="form-error" role="alert"></div>
+          <button class="btn btn-primary btn-wide" type="submit"><span id="authSubmitText">دخول إلى الاستديو</span><span class="btn-arrow">←</span></button>
+        </form>
+        <div class="auth-safe-note"><span>◈</span><span>بياناتك ومفاتيحك محفوظة في قاعدة بيانات هذا الخادم. لا تشارك مفاتيح API مع أي شخص.</span></div>
+      </div>
+      <footer class="auth-form-footer">© 2026 Airmox Studio <span>نسخة مجتمعية قابلة للاستضافة الذاتية</span></footer>
+    </section>
+  </main>
+  <script>
+    const form=document.getElementById('authForm'),tabs=[...document.querySelectorAll('.auth-tab')];let mode='login';
+    const title=document.getElementById('authTitle'),subtitle=document.getElementById('authSubtitle'),submitText=document.getElementById('authSubmitText'),errorBox=document.getElementById('authError'),password=document.getElementById('password');
+    tabs.forEach(t=>t.addEventListener('click',()=>{mode=t.dataset.mode;tabs.forEach(x=>x.classList.toggle('active',x===t));title.textContent=mode==='login'?'مرحباً بعودتك':'ابدأ مساحة عملك';subtitle.textContent=mode==='login'?'سجّل الدخول للمتابعة إلى استديو التدريب.':'أنشئ حساباً خاصاً لإدارة نماذجك ومفاتيحك.';submitText.textContent=mode==='login'?'دخول إلى الاستديو':'إنشاء الحساب';password.autocomplete=mode==='login'?'current-password':'new-password';errorBox.textContent='';}));
+    document.getElementById('togglePassword').onclick=()=>{password.type=password.type==='password'?'text':'password';};
+    form.addEventListener('submit',async e=>{e.preventDefault();errorBox.textContent='';const button=form.querySelector('button[type=submit]');button.disabled=true;submitText.textContent='جارٍ التحقق...';try{const response=await fetch('/auth/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value,password:password.value})});const data=await response.json();if(!response.ok)throw new Error(data.detail||'تعذر تنفيذ الطلب.');location.href='/';}catch(err){errorBox.textContent=err.message;}finally{button.disabled=false;submitText.textContent=mode==='login'?'دخول إلى الاستديو':'إنشاء الحساب';}});
+  </script>
+</body></html>

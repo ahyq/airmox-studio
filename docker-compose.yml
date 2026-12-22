@@ -1,0 +1,19 @@
+services:
+  airmox-studio:
+    build: .
+    container_name: airmox-studio
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      AIRM0X_SECRET_KEY: ${AIRM0X_SECRET_KEY:?Set AIRM0X_SECRET_KEY in your environment}
+      AIRM0X_DATABASE: /opt/airmox/data/airmox.db
+      AIRM0X_DATA_DIR: /opt/airmox/data
+      AIRM0X_CHECKPOINT_DIR: /opt/airmox/checkpoints
+      AIRM0X_UPLOAD_DIR: /opt/airmox/uploads
+      AIRM0X_COOKIE_SECURE: ${AIRM0X_COOKIE_SECURE:-0}
+      AIRM0X_MAX_UPLOAD_MB: ${AIRM0X_MAX_UPLOAD_MB:-50}
+    volumes:
+      - ./data:/opt/airmox/data
+      - ./checkpoints:/opt/airmox/checkpoints
+      - ./uploads:/opt/airmox/uploads

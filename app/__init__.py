@@ -1,0 +1,1 @@
+"""Airmox Studio application package."""
